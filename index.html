@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Time Counter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 320px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: none;
+      font-size: 16px;
+    }
+
+    button {
+      background: #00c6ff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00aaff;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .counter {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Life Remaining Counter</h2>
+
+    <input type="number" id="age" placeholder="Enter your age">
+
+    <button onclick="startCounter()">Start Counter</button>
+
+    <div class="result" id="result"></div>
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <script>
+    let intervalId;
+
+    function startCounter() {
+      clearInterval(intervalId);
+
+      const age = document.getElementById("age").value;
+
+      if (age === "" || age < 0 || age > 90) {
+        document.getElementById("result").innerHTML =
+          "Please enter a valid age between 0 and 90.";
+        return;
+      }
+
+      const totalSeconds =
+        (90 - age) * 365 * 24 * 60 * 60;
+
+      let secondsLeft = totalSeconds;
+
+      updateDisplay(secondsLeft);
+
+      intervalId = setInterval(() => {
+        secondsLeft--;
+        updateDisplay(secondsLeft);
+
+        if (secondsLeft <= 0) {
+          clearInterval(intervalId);
+          document.getElementById("counter").innerHTML =
+            "Time's up ⏳";
+        }
+      }, 1000);
+    }
+
+    function updateDisplay(seconds) {
+      const years = Math.floor(seconds / (365 * 24 * 60 * 60));
+      seconds %= 365 * 24 * 60 * 60;
+
+      const days = Math.floor(seconds / (24 * 60 * 60));
+      seconds %= 24 * 60 * 60;
+
+      const hours = Math.floor(seconds / (60 * 60));
+      seconds %= 60 * 60;
+
+      const minutes = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+
+      document.getElementById("result").innerHTML =
+        `You have approximately:<br>
+         ${years} years<br>
+         ${days} days<br>
+         ${hours} hours<br>
+         ${minutes} minutes left`;
+
+      document.getElementById("counter").innerHTML =
+        `⏱️ ${secs} seconds ticking...`;
+    }
+  </script>
+
+</body>
+</html>
